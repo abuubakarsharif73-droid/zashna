@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#32105f" />
+  <meta name="description" content="A special purple world of friendship, good wishes and dreams for Zashna." />
+  <title>Zashna | A Special World for You</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ZASHNA HERO SLIDESHOW */
+    .hero-slideshow {
+      position: relative;
+      z-index: 2;
+      width: min(112%, 690px);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.32);
+      border-radius: 24px;
+      background: #2b1244;
+      box-shadow: 0 28px 55px rgba(8,3,19,.55);
+      transform: rotate(-3deg);
+      animation: zashnaSlideFloat 6s ease-in-out infinite;
+    }
+    .hero-slideshow .hero-slide {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      padding: 10px;
+      box-sizing: border-box;
+      background: linear-gradient(135deg,#241038,#512078);
+      opacity: 0;
+      transform: scale(.98);
+      transition: opacity 1s ease, transform 1.2s ease;
+    }
+    .hero-slideshow .hero-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .hero-slide-arrow {
+      position: absolute;
+      z-index: 5;
+      top: 50%;
+      width: 40px;
+      height: 40px;
+      transform: translateY(-50%);
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 50%;
+      color: #fff;
+      background: rgba(35,14,56,.68);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      font-size: 17px;
+      transition: .25s ease;
+    }
+    .hero-slide-arrow:hover {
+      color: #32124f;
+      background: #f5d58b;
+    }
+    .hero-slide-arrow.prev { left: 13px; }
+    .hero-slide-arrow.next { right: 13px; }
+    .hero-slide-dots {
+      position: absolute;
+      z-index: 5;
+      left: 0;
+      right: 0;
+      bottom: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+    }
+    .hero-slide-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 0;
+      border-radius: 20px;
+      background: rgba(255,255,255,.72);
+      cursor: pointer;
+      transition: .3s ease;
+    }
+    .hero-slide-dot.active {
+      width: 25px;
+      background: #f5d58b;
+    }
+    @keyframes zashnaSlideFloat {
+      0%,100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-13px) rotate(-1deg); }
+    }
+    @media (max-width:850px) {
+      .hero-slideshow { width: 100%; }
+    }
+    @media (max-width:560px) {
+      .hero-slideshow { width: 100%; aspect-ratio: 4 / 3; }
+      .hero-slide-arrow { width: 35px; height: 35px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .hero-slideshow { animation: none; }
+      .hero-slideshow .hero-slide { transition: none; }
+    }
+
+    /* ZASHNA NAME CELEBRATION */
+    .zn-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%,rgba(164,91,218,.34),transparent 35%),
+        radial-gradient(circle at 80% 80%,rgba(237,145,220,.27),transparent 35%),
+        linear-gradient(135deg,#170526,#45136c,#210b3d);
+      animation: znFadeIn .5s ease;
+    }
+    .zn-overlay.active { display: block; }
+    .zn-heading {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 65px 15px 10px;
+      color: #fff;
+    }
+    .zn-heading span {
+      color: #f5d58b;
+      font-size: .75rem;
+      letter-spacing: 4px;
+    }
+    .zn-heading h2 {
+      margin: 12px 0;
+      font-family: "Playfair Display",serif;
+      font-size: clamp(3rem,9vw,6rem);
+      background: linear-gradient(90deg,#fff,#f5c5ff,#f5d58b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .zn-heading p { color: #e8d5fa; font-size: .9rem; }
+    .zn-name-stage {
+      position: absolute;
+      inset: 190px 0 75px;
+      overflow: hidden;
+    }
+    .zn-word {
+      position: absolute;
+      display: inline-block;
+      white-space: nowrap;
+      font-weight: 800;
+      line-height: 1;
+      pointer-events: none;
+      animation: znFloat 5s ease-in-out infinite alternate;
+      text-shadow: 0 5px 25px rgba(0,0,0,.32);
+      user-select: none;
+    }
+    .zn-close {
+      position: absolute;
+      z-index: 10;
+      top: 20px;
+      right: 25px;
+      width: 45px;
+      height: 45px;
+      border: 1px solid rgba(255,255,255,.33);
+      border-radius: 50%;
+      color: #fff;
+      background: rgba(255,255,255,.10);
+      font-size: 30px;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+    .zn-close:hover {
+      background: rgba(232,185,255,.33);
+      transform: rotate(90deg);
+    }
+    .zn-again {
+      position: absolute;
+      z-index: 5;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 13px 25px;
+      border: 0;
+      border-radius: 40px;
+      color: #32124f;
+      background: linear-gradient(110deg,#f7dfa5,#e9c5f0);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      white-space: nowrap;
+    }
+    .zn-again:hover { transform: translateX(-50%) translateY(-4px); }
+    @keyframes znFloat {
+      0% { transform: translateY(25px) rotate(-12deg) scale(.75); opacity: .25; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-35px) rotate(12deg) scale(1.15); opacity: .85; }
+    }
+    @keyframes znFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @media (max-width:600px) {
+      .zn-heading { padding-top: 85px; }
+      .zn-name-stage { inset: 210px 0 85px; }
+      .zn-word { font-size: 20px !important; }
+      .zn-close { top: 15px; right: 15px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .zn-word { animation: none; }
+      .zn-overlay { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise"></div>
+
+  <nav class="nav">
+    <a class="brand" href="#home">ZASHNA</a>
+    <button class="menu" id="menuBtn" aria-label="Fungua menyu" type="button">☰</button>
+    <div class="navlinks" id="navlinks">
+      <a href="#ujumbe">Ujumbe</a>
+      <a href="#prado">Purple Prado yor Desire</a>
+      <a href="#matumaini">For you</a>
+      <a href="#surprise">Surprise</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">A little world I made for you, shem</div>
+        <h1><span>Hello,</span><span>Zashna.</span></h1>
+        <p>
+          Kwa mtu mwenye nafasi yake ni ya kipekee kwangu — hii ni kumbukumbu
+          dogo ya kukuonyesha kwamba unastahili furaha, amani, mafanikio na kila
+          jambo zuri upande wako, shem.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#ujumbe">Ujumbe wako <span></span></a>
+          <button class="btn btn-ghost" id="openSurprise" type="button">Ujumbe wako wa siri ♡</button>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="orb"></div>
+        <div class="orbit"></div>
+
+        <div class="hero-slideshow" aria-label="Slideshow ya picha za Zashna">
+          <img class="hero-slide active" src="zashna.jpeg" alt="Picha ya Zashna ya kwanza" />
+          <img class="hero-slide" src="zashna6.jpeg" alt="Picha ya Zashna ya pili" loading="lazy" />
+          <img class="hero-slide" src="zashna11.jpeg" alt="Picha ya Zashna ya tatu" loading="lazy" />
+          <img class="hero-slide" src="zashna112.jpeg" alt="Picha ya Zashna ya nne" loading="lazy" />
+          <img class="hero-slide" src="zashna5.jpeg" alt="Picha ya Zashna ya tano" loading="lazy" />
+          <img class="hero-slide" src="zashna113.jpeg" alt="Picha ya Zashna ya sita" loading="lazy" />
+          <img class="hero-slide" src="zashna115.jpeg" alt="Picha ya Zashna ya saba" loading="lazy" />
+
+          <button class="hero-slide-arrow prev" type="button" aria-label="Picha iliyopita">&#10094;</button>
+          <button class="hero-slide-arrow next" type="button" aria-label="Picha inayofuata">&#10095;</button>
+
+          <div class="hero-slide-dots" aria-label="Chagua picha">
+            <button class="hero-slide-dot active" type="button" aria-label="Onyesha picha ya kwanza"></button>
+            <button class="hero-slide-dot" type="button" aria-label="Onyesha picha ya pili"></button>
+            <button class="hero-slide-dot" type="button" aria-label="Onyesha picha ya tatu"></button>
+            <button class="hero-slide-dot" type="button" aria-label="Onyesha picha ya nne"></button>
+            <button class="hero-slide-dot" type="button" aria-label="Onyesha picha ya tano"></button>
+            <button class="hero-slide-dot" type="button" aria-label="Onyesha picha ya sita"></button>
+            <button class="hero-slide-dot" type="button" aria-label="Onyesha picha ya saba"></button>
+          </div>
+        </div>
+
+        <div class="floating-note">Purple mood. Prado dreams. Big blessings.</div>
+      </div>
+
+      <div class="scroll">SCROLL TO EXPLORE<i></i></div>
+    </header>
+
+    <section id="ujumbe">
+      <div class="section-head reveal">
+        <div class="kicker">Words from the heart</div>
+        <h2>IT'S YOU.</h2>
+        <p>
+          Si lazima kuwe na sababu maalumu ya kumtakia mtu mema. Wakati
+          mwingine, kumkumbusha tu kwamba anatakiwa kuona mazuri mbele yake
+          inatosha.
+        </p>
+      </div>
+
+      <div class="message-grid">
+        <article class="message-card reveal">
+          <div class="card-icon">✧</div>
+          <h3>Wewe haukuwa rafiki tu</h3>
+          <p>
+            Kuna watu ambao wanakuja katika maisha si kwa bahati mbaya, bali
+            huwa kama sababu na njia ya kuyaona maisha kwa mtazamo tofauti.
+            Hutukumbusha furaha hata nyakati ambazo hatukuitarajia.
+          </p>
+        </article>
+
+        <article class="message-card reveal">
+          <div class="card-icon">♡</div>
+          <h3>Furaha na upendo</h3>
+          <p>
+            Hata kama tupo mbali kimasafa, bado tunaweza kuwa karibu kimawazo
+            na kiurafiki. Shem, uwe na sababu nyingi za kutabasamu, hata kama ni
+            ndogo. Na siku ikikupa stress, kumbuka hata simu ikikwama huwa
+            inahitaji restart!
+          </p>
+        </article>
+
+        <article class="message-card reveal">
+          <div class="card-icon">✦</div>
+          <h3>Mafanikio makubwa juu yako</h3>
+          <p>
+            Kila ndoto uliyonayo ipate nafasi ya kukua. Milango mizuri
+            ifunguke, juhudi zako zizae matunda na hatua zako ziwe za
+            mafanikio kwako.
+          </p>
+        </article>
+
+        <article class="message-card reveal">
+          <div class="card-icon">☾</div>
+          <h3>Amani ya moyo</h3>
+          <p>
+            Naomba upate utulivu wa moyo, afya njema na nguvu ya kuvuka
+            changamoto na vikwazo vyote. Usiku wako uwe na pumziko zuri na
+            tulivu, na kesho yako iwe na matumaini makubwa.
+          </p>
+        </article>
+
+        <article class="message-card reveal">
+          <div class="card-icon">❀</div>
+          <h3>Zashna</h3>
+          <p>
+            Zashna, usisahau kucheka na kutabasamu kila wakati. Maisha ni mafupi
+            sana kuishi serious kila dakika. Ila kuhusu Prado, Toyota Land
+            Cruiser Prado ya purple… hiyo si ndoto tena, ni mipango! Inshaallah
+            itimie pia.
+          </p>
+        </article>
+
+        <article class="message-card reveal">
+          <div class="card-icon">∞</div>
+          <h3>Kuhusu mambo mengine</h3>
+          <p>
+            Katika kila unachokianza, nakutakia hekima, bahati njema, watu wema
+            pembeni yako na matokeo yatakayokufanya ujivunie juhudi zako.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <div class="quote-band">
+      <blockquote class="reveal">
+        “Usiache huzuni na mawazo yazime tabasamu na furaha usoni mwako. Siku
+        ngumu zisiwe na muda mrefu upande wako. Wewe bado una nafasi ya
+        kung'aa zaidi na zaidi.”
+      </blockquote>
+      <span>FOR ZASHNA · ALWAYS KEEP SHINING, MISS PURPLE</span>
+    </div>
+
+    <section id="prado">
+      <div class="section-head reveal">
+        <div class="kicker">The purple dream</div>
+        <h2>Kwa sababu tu ni purple, basi Prado ni lazima!</h2>
+        <p>
+          Kidogo cha luxury, confidence na adventure. Hii ni sehemu ya ndoto
+          nzuri zinazostahili kufikiwa, na Inshaallah itatimia.
+        </p>
+      </div>
+
+      <div class="gallery">
+        <figure class="reveal">
+          <img
+            src="https://www.precisionoffroad4x4.com.au/cdn/shop/files/roof_rails_3.webp?v=1763000037"
+            alt="Purple Toyota Land Cruiser Prado"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>ZASHNA. Beautiful. Unforgettable.</strong><br />
+            Purple Land Cruiser Prado
+          </figcaption>
+        </figure>
+
+        <div class="gallery-side">
+          <figure class="reveal">
+            <img
+              src="https://abos-cdn.ozzytyres.com.au/image/18172/TOYOTA_LAND_CRUISER_PRADO_HUSSLA_AMBUSH_CHROME_BLACK_BOLTS_18_1.jpg"
+              alt="Toyota Prado wheel detail"
+              loading="lazy"
+            />
+            <figcaption>Plate number? Tunaweka jina la ZASHNA!</figcaption>
+          </figure>
+
+          <figure class="reveal">
+            <img
+              src="https://abos-cdn.ozzytyres.com.au/image/18172/TOYOTA_LAND_CRUISER_PRADO_HUSSLA_AMBUSH_CHROME_BLACK_BOLTS_18_3.jpg"
+              alt="Toyota Prado wheel detail from another angle"
+              loading="lazy"
+            />
+            <figcaption>Dream it. Work for it. Inshaallah, you will drive it.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="matumaini">
+      <div class="section-head reveal">
+        <div class="kicker">Only good things</div>
+        <h2>Matumaini yangu kwako.</h2>
+        <p>Haya ni mambo ninayotamani yawe sehemu ya safari yako, leo na siku zote.</p>
+      </div>
+
+      <div class="wishes">
+        <div class="wish reveal">
+          <b>01 · Afya na nguvu</b>
+          Uwe na afya njema, nguvu na moyo wenye matumaini ya kuendelea mbele
+          na usikate tamaa.
+        </div>
+        <div class="wish reveal">
+          <b>02 · Ndoto zako</b>
+          Kila ndoto njema iwe na njia ya kuitimiza, na kila juhudi yako ilete
+          matokeo mazuri kwenye maisha na familia yako kwa ujumla.
+        </div>
+        <div class="wish reveal">
+          <b>03 · Watu sahihi</b>
+          Wakati wote uzungukwe na watu wa kweli, wenye nia njema na
+          wanaofurahia kukuona ukifanikiwa.
+        </div>
+        <div class="wish reveal">
+          <b>04 · Furaha na amani</b>
+          Upate furaha isiyotegemea vitu vingi na amani ambayo hakuna mtu
+          anayeweza kukuondolea, pamoja na tabasamu usoni mwako.
+        </div>
+      </div>
+    </section>
+
+    <section id="surprise">
+      <div class="surprise reveal">
+        <div class="kicker">One last thing</div>
+        <h2>Zashna, this one is for you.</h2>
+        <p>
+          Bonyeza hapa upokee ujumbe mwingine mdogo. Usijali, hakuna homework
+          wala mtihani ndani yake! Just click tu, shem.
+        </p>
+        <button class="btn btn-primary" id="openSurprise2" type="button">Fungua surprise yako ♡</button>
+        <button class="btn btn-ghost" id="zashnaNameBtn" type="button">ZASHNA MAGIC</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>ZASHNA</strong><br /><br />
+    Urafiki, tabasamu na kila la heri — for u my friend, with good wishes. <br> <br> made with  <strong>alfa_73</strong>
+  </footer>
+
+  <!-- SURPRISE MESSAGE MODAL -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="close" id="closeModal" aria-label="Funga" type="button">×</button>
+      <div class="spark">✦ ♡ ✦</div>
+      <h3 id="modalTitle">Zashna,</h3>
+      <p id="modalMessage">
+        Nakutakia siku zenye furaha, moyo wenye amani na mafanikio katika kila
+        jambo unalolifanya. Endelea kung'aa kwa namna yako ya kipekee. Na
+        usisahau: purple Prado inakusubiri kwenye ndoto zako! Nami naamini
+        utaifikia, Inshaallah.
+      </p>
+      <br />
+      <button class="btn btn-ghost" id="anotherMessage" type="button">Ujumbe mwingine</button>
+    </div>
+  </div>
+
+  <!-- ZASHNA NAME CELEBRATION: MUST APPEAR BEFORE THE SCRIPT -->
+  <div class="zn-overlay" id="znOverlay" aria-label="Zashna Magic celebration">
+    <button class="zn-close" id="znClose" aria-label="Funga Zashna Magic" type="button">&times;</button>
+    <div class="zn-heading">
+      <span>A SPECIAL WORLD FOR</span>
+      <h2>ZASHNA</h2>
+      <p>Every style, every colour, one beautiful name.</p>
+    </div>
+    <div class="zn-name-stage" id="znNameStage"></div>
+    <button class="zn-again" id="znAgain" type="button">Show More Zashna ✦</button>
+  </div>
+
+  <script>
+    /* HERO SLIDESHOW: seven pictures, automatic and manual controls */
+    const heroSlides = Array.from(document.querySelectorAll(".hero-slide"));
+    const heroDots = Array.from(document.querySelectorAll(".hero-slide-dot"));
+    const heroPrev = document.querySelector(".hero-slide-arrow.prev");
+    const heroNext = document.querySelector(".hero-slide-arrow.next");
+    let heroSlideIndex = 0;
+    let heroSlideTimer;
+
+    function showHeroSlide(index) {
+      if (!heroSlides.length) return;
+      heroSlideIndex = (index + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach((slide, i) => slide.classList.toggle("active", i === heroSlideIndex));
+      heroDots.forEach((dot, i) => dot.classList.toggle("active", i === heroSlideIndex));
+    }
+
+    function restartHeroSlideshow() {
+      clearInterval(heroSlideTimer);
+      heroSlideTimer = setInterval(() => showHeroSlide(heroSlideIndex + 1), 4500);
+    }
+
+    heroPrev?.addEventListener("click", () => {
+      showHeroSlide(heroSlideIndex - 1);
+      restartHeroSlideshow();
+    });
+    heroNext?.addEventListener("click", () => {
+      showHeroSlide(heroSlideIndex + 1);
+      restartHeroSlideshow();
+    });
+    heroDots.forEach((dot, i) => dot.addEventListener("click", () => {
+      showHeroSlide(i);
+      restartHeroSlideshow();
+    }));
+    showHeroSlide(0);
+    restartHeroSlideshow();
+
+    /* MOBILE NAVIGATION */
+    const menuBtn = document.getElementById("menuBtn");
+    const navlinks = document.getElementById("navlinks");
+    menuBtn?.addEventListener("click", () => navlinks?.classList.toggle("open"));
+    navlinks?.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => navlinks.classList.remove("open"));
+    });
+
+    /* SURPRISE MESSAGES */
+    const messages = [
+      "Zashna, nakutakia kila jambo jema. Uwe na nguvu ya kuanza, hekima ya kuendelea na furaha ya kufurahia mafanikio yako.",
+      "Kama leo haijaenda vizuri, usikate tamaa. Kesho ni ukurasa mwingine — na bado una nafasi ya kuandika kitu kizuri. Never give up!",
+      "Uwe na watu wanaokuongezea amani, ndoto zinazokupa hamasa na sababu zisizoisha za kutabasamu.",
+      "Kumbuka: wewe ni wa thamani. Usikubali siku mbaya ikufanye usahau hilo. Keep shining, Zashna!",
+      "Nakutakia mafanikio mpaka watu waulize siri yako. Halafu waambie ni juhudi, subira na kidogo tu cha uchawi wa purple!",
+      "Mungu akujalie afya, ulinzi, hekima, furaha na mafanikio katika kila hatua ya maisha yako."
+    ];
+
+    let messageIndex = 0;
+    const modal = document.getElementById("modal");
+    const modalMessage = document.getElementById("modalMessage");
+
+    function openModal() {
+      modal?.classList.add("show");
+      createPetals(18);
+    }
+    function closeModal() {
+      modal?.classList.remove("show");
+    }
+
+    document.getElementById("openSurprise")?.addEventListener("click", openModal);
+    document.getElementById("openSurprise2")?.addEventListener("click", openModal);
+    document.getElementById("closeModal")?.addEventListener("click", closeModal);
+
+    document.getElementById("anotherMessage")?.addEventListener("click", () => {
+      messageIndex = (messageIndex + 1) % messages.length;
+      if (modalMessage) modalMessage.textContent = messages[messageIndex];
+      createPetals(9);
+    });
+
+    modal?.addEventListener("click", event => {
+      if (event.target === modal) closeModal();
+    });
+
+    /* PETAL EFFECT */
+    function createPetals(count = 1) {
+      const symbols = ["✦", "♡", "✧", "❀"];
+      for (let i = 0; i < count; i++) {
+        const petal = document.createElement("span");
+        petal.className = "petal";
+        petal.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.fontSize = 12 + Math.random() * 17 + "px";
+        petal.style.animationDuration = 4 + Math.random() * 5 + "s";
+        petal.style.opacity = .45 + Math.random() * .55;
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), 9500);
+      }
+    }
+    setInterval(() => createPetals(2), 1700);
+
+    /* SCROLL REVEAL */
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .12 });
+
+      document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+    } else {
+      document.querySelectorAll(".reveal").forEach(element => element.classList.add("visible"));
+    }
+
+    /* ZASHNA MAGIC */
+    (() => {
+      const openBtn = document.getElementById("zashnaNameBtn");
+      const overlay = document.getElementById("znOverlay");
+      const closeBtn = document.getElementById("znClose");
+      const againBtn = document.getElementById("znAgain");
+      const stage = document.getElementById("znNameStage");
+
+      if (!openBtn || !overlay || !closeBtn || !againBtn || !stage) return;
+
+      const colours = [
+        "#ffb7e8", "#e6b3ff", "#f5d58b", "#ffffff", "#c99cff",
+        "#ff80bf", "#b8a0ff", "#ffdaea", "#d5f0ff", "#f8a5ff"
+      ];
+      const fonts = [
+        "'Playfair Display', serif", "cursive", "Georgia, serif",
+        "Impact, sans-serif", "monospace", "'DM Sans', sans-serif",
+        "fantasy", "system-ui, sans-serif"
+      ];
+
+      function createZashnaNames() {
+        stage.innerHTML = "";
+        for (let i = 0; i < 85; i++) {
+          const word = document.createElement("span");
+          word.className = "zn-word";
+          word.textContent = "Zashna";
+          word.style.left = Math.random() * 90 + "%";
+          word.style.top = Math.random() * 95 + "%";
+          word.style.color = colours[Math.floor(Math.random() * colours.length)];
+          word.style.fontFamily = fonts[Math.floor(Math.random() * fonts.length)];
+          word.style.fontSize = (18 + Math.random() * 38) + "px";
+          word.style.animationDelay = (Math.random() * 4) + "s";
+          word.style.animationDuration = (3 + Math.random() * 5) + "s";
+          stage.appendChild(word);
+        }
+      }
+
+      function openCelebration() {
+        createZashnaNames();
+        overlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+        closeBtn.focus();
+      }
+
+      function closeCelebration() {
+        overlay.classList.remove("active");
+        document.body.style.overflow = "";
+        openBtn.focus();
+      }
+
+      openBtn.addEventListener("click", openCelebration);
+      closeBtn.addEventListener("click", closeCelebration);
+      againBtn.addEventListener("click", createZashnaNames);
+      overlay.addEventListener("click", event => {
+        if (event.target === overlay) closeCelebration();
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && overlay.classList.contains("active")) {
+          closeCelebration();
+        }
+      });
+    })();
+
+    /* CLOSE THE MESSAGE MODAL WITH ESCAPE */
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeModal();
+    });
+  </script>
+</body>
+</html>
